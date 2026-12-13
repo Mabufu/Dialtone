@@ -12,9 +12,6 @@ The dropdown selects a model for offline editing. Connecting a recognized USB do
 
 Open Settings and enable **Start Dialtone when I sign in to Windows**. The setting defaults to off and takes effect separately from saving layouts. It adds the quoted path to the current executable with `--tray` to the current user's `Software\Microsoft\Windows\CurrentVersion\Run` key as the Dialtone value. Signing in starts the controller without launching the browser. Uncheck the setting before uninstalling or moving the executable.
 
-## Rotary feedback
-
-Open the editor and turn a dial on an N1, N3, N4, N4 Pro, M3 or K1 Pro. Each marker moves independently by 15° per reported step. The angle shows relative movement and can continue past a volume limit. A press briefly highlights the dial. **Pause actions** lets you check the controls without triggering their assignments. The editor skips interpolation when the browser requests reduced motion.
 
 ## Automatic app icons
 

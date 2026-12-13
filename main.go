@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/rand"
 	"embed"
 	"encoding/hex"
@@ -25,6 +26,7 @@ type Status struct {
 	Revision, Event, Input, Alert             int
 }
 type app struct {
+	appearance appearance
 	peers      map[string]*app
 	modelID    string
 	mu         sync.Mutex
@@ -44,6 +46,7 @@ func (a *app) editor(id string) *app {
 }
 func newController(dir string) (*app, error) {
 	a := &app{peers: make(map[string]*app), stop: make(chan struct{}), done: make(chan struct{}), queue: make(chan actionJob, 32)}
+	a.appearance.load(dir)
 	for _, m := range models {
 		target := a
 		file := "layout.json"
@@ -113,6 +116,9 @@ func (a *app) save(c *Config, rev int) error {
 func (a *app) routes(host, token string) http.Handler {
 	files, _ := fs.Sub(assets, "ui")
 	static := http.FileServer(http.FS(files))
+	// Supply the theme before first paint, including on model switches.
+	index, _ := fs.ReadFile(files, "index.html")
+	darkIndex := bytes.Replace(index, []byte("<html "), []byte(`<html data-theme="dark" `), 1)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Referrer-Policy", "no-referrer")
@@ -123,6 +129,15 @@ func (a *app) routes(host, token string) http.Handler {
 			return
 		}
 		if r.Method == "GET" {
+			if r.URL.Path == "/" {
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				if a.appearance.get("").Dark {
+					w.Write(darkIndex)
+				} else {
+					w.Write(index)
+				}
+				return
+			}
 			switch filepath.Ext(r.URL.Path) {
 			case ".js":
 				w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
@@ -139,15 +154,16 @@ func (a *app) routes(host, token string) http.Handler {
 			return
 		}
 		var req struct {
-			Config   *Config
-			Revision int
-			Key      Key
-			Paused   bool
-			Path     string
-			Model    string
-			Enabled  *bool
-			After    *int
-			Wait     bool
+			Config      *Config
+			Revision    int
+			Key         Key
+			Paused      bool
+			Path        string
+			Model       string
+			Enabled     *bool
+			Dark, White *bool
+			After       *int
+			Wait        bool
 		}
 		err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 17<<20)).Decode(&req)
 		if err != nil {
@@ -195,9 +211,11 @@ func (a *app) routes(host, token string) http.Handler {
 			}
 			result = st
 			if r.URL.Path == "/state" {
-				result = map[string]any{"config": target.cfg, "status": st, "model": byName(target.modelID), "models": models}
+				result = map[string]any{"config": target.cfg, "status": st, "model": byName(target.modelID), "models": models, "appearance": a.appearance.get(target.modelID)}
 			}
 			target.mu.Unlock()
+		case "/appearance":
+			result, err = a.appearance.set(target.modelID, req.Dark, req.White)
 		case "/startup":
 			result, err = startup(req.Enabled)
 		case "/save":

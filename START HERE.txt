@@ -17,6 +17,12 @@ INSTALL AND UPGRADE
    Browse for an executable under Open app or file to use its Windows icon.
    Use Edit icon > Use Windows icon to restore or refresh the icon.
 
+EDITOR APPEARANCE
+Click the moon next to Settings for dark mode or the sun for light mode.
+Choose the black or white swatch beside brightness to change the dock
+preview. Your theme applies to all models. Each model remembers its own
+finish. Both settings save immediately and leave the LCD images unchanged.
+
 ROTARY FEEDBACK
 Turn a dial while the editor is open to see its marker move in the same
 direction. Pressing the dial gives a brief highlight. The marker shows
@@ -45,8 +51,9 @@ once for each new model before relying on unattended startup.
 
 FIRST CHECKS
 - This executable is unsigned. Windows may warn you about it. A user
-  reported success on a physical N3. The other 13 layouts have only been
-  tested in simulation. Check sign-in and assigned actions on your PC.
+  reported success on a physical N3 with the earlier rotary build. The
+  other 13 layouts have only been tested in simulation. Check sign-in
+  and assigned actions on your PC.
 - Click the connection status for USB details. If disconnected, try a
   direct USB port and another data cable. For troubleshooting, note the
   VID and PID in Device Manager > Properties > Details > Hardware Ids.

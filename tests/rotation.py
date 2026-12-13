@@ -44,6 +44,9 @@ def exercise(browser, model, codes):
         expect(page.locator("#saved")).to_have_text("Saved locally")
         expect(page.locator("#model")).to_have_value(model)
         expect(page.locator("#connection span")).to_have_text("Actions paused")
+        page.click("#theme")
+        page.check('#finish [value="white"]')
+        expect(page.locator("#deck")).to_have_attribute("data-finish", "white")
         settled(0,0)
         # Record intermediate frames as well as the final position.
         page.evaluate("""()=>{

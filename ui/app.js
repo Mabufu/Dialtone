@@ -568,7 +568,9 @@ function library() {
       b.innerHTML =
         '<span class="badge" style="--bg:' +
         colors[n] +
-        '40;--fg:' +
+        '40;--tone:' +
+        colors[n] +
+        ';--fg:' +
         ['#128260', '#784bc1', '#b84d16', '#2169b1', '#bc3259', '#996300'][n] +
         '">' +
         icon(glyph) +
@@ -1054,6 +1056,33 @@ function removePages(all, p = profile()) {
   edit();
 }
 $('#profileMenu').onclick = $('#manage').onclick = profiles;
+let appearance;
+function showAppearance(style) {
+  const theme = $('#theme');
+  document.documentElement.dataset.theme = style.dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', String(style.dark));
+  theme.title = style.dark ? 'Switch to light mode' : 'Switch to dark mode';
+  theme.innerHTML = icon(style.dark ? 'sun' : 'moon', 20);
+  const finish = style.white ? 'white' : 'black';
+  $('#deck').dataset.finish = finish;
+  $('#finish input[value="' + finish + '"]').checked = true;
+}
+async function changeAppearance(patch) {
+  const controls = document.querySelectorAll('#theme, #finish input');
+  const focused = document.activeElement;
+  controls.forEach((control) => (control.disabled = true));
+  showAppearance({ ...appearance, ...patch });
+  try {
+    appearance = await api('appearance', patch);
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    showAppearance(appearance);
+    controls.forEach((control) => (control.disabled = false));
+    if (document.activeElement === document.body && focused.matches('#theme, #finish input'))
+      focused.focus({ preventScroll: true });
+  }
+}
 function settings() {
   modal(
     'MiraBox ' + model.Name,
@@ -1214,6 +1243,11 @@ async function init() {
     const data = await api('state');
     model = data.model;
     catalog = data.models;
+    appearance = data.appearance;
+    showAppearance(appearance);
+    $('#theme').disabled = false;
+    $('#theme').onclick = () => changeAppearance({ dark: !appearance.dark });
+    $('#finish').onchange = (e) => changeAppearance({ white: e.target.value === 'white' });
     document.title = 'Dialtone · MiraBox ' + model.Name;
     $('#model').innerHTML = catalog
       .map((m) => '<option value="' + m.ID + '">MiraBox ' + esc(m.Name) + '</option>')

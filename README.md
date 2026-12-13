@@ -5,15 +5,23 @@
 
 A local Windows x64 controller and visual editor for MiraBox Stream Dock devices. Read [START HERE.txt](START%20HERE.txt) before connecting the device. This is independent software with an experimental USB driver. It does not install a service or flash firmware.
 
-**[Download Dialtone for Windows 10/11 x64](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Windows-x64.zip)** · [N3 preview](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Preview.mp4) · [Source ZIP](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Source.zip) · [Checksums](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/SHA256SUMS.txt)
+**[Download Dialtone for Windows 10/11 x64](https://github.com/Mabufu/Dialtone/raw/downloads/v0.2.0-appearance/Dialtone-Appearance-Windows-x64.zip)** · [Source ZIP](https://github.com/Mabufu/Dialtone/raw/downloads/v0.2.0-appearance/Dialtone-Appearance-Source.zip) · [Checksums](https://github.com/Mabufu/Dialtone/raw/downloads/v0.2.0-appearance/SHA256SUMS.txt) · [N3 animation](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Preview.mp4)
 
 This is an unsigned prerelease. Extract the Windows ZIP before launching `Dialtone.exe`.
+
+## Editor appearance
+
+Click the **moon** beside Settings to switch to dark mode, or the **sun** to return to light mode. Use the **Dock** swatches beside brightness to preview a black or white enclosure. Each of the 14 models can have its own finish in either theme.
+
+Dialtone saves these choices immediately in `%APPDATA%\Dialtone\appearance.json`. The theme applies across models. Changing the preview leaves your key artwork, physical displays and unsaved edits untouched.
+
+![Dark editor showing the white MiraBox N3 with three rotary knobs](https://github.com/Mabufu/Dialtone/raw/downloads/v0.2.0-appearance/Dialtone-Appearance-N3.png)
 
 ## Compatibility and verification
 
 | MiraBox Stream Dock layout | Rotary controls | Hardware testing |
 | --- | --- | --- |
-| **N3** | 3 dials | **User-tested** · Reported working on one physical N3. |
+| **N3** | 3 dials | **User-tested** · One physical N3 reported working with the earlier rotary build. |
 | N1, N4, N4 Pro, M3, K1 Pro | 1–4 dials | Simulated inputs only |
 | M18, 293, 293 V2.5/V3, 293S, 293S V3, XL, Mini/Mini W, H1 Pro/Pro E | None | Simulated inputs only |
 
@@ -74,6 +82,7 @@ The optional Linux browser test uses Python 3 and Playwright with Chromium insta
 go build -buildvcs=false -o editor-check .
 python3 tests/editor.py
 python3 tests/models.py
+python3 tests/appearance.py
 go test -buildvcs=false -c -o rotary-check .
 python3 tests/rotation.py
 ```

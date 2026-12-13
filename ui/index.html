@@ -17,6 +17,7 @@
       <div class="grow"></div>
       <span id="saved"></span>
       <button id="save" class="primary" disabled>Apply changes</button>
+      <button id="theme" title="Switch to dark mode" aria-label="Dark mode" aria-pressed="false" disabled></button>
       <button id="settings" title="Settings" aria-label="Settings"></button>
     </header>
     <main>
@@ -31,6 +32,11 @@
               aria-label="Manage profiles"
             ></button>
             <div class="grow"></div>
+            <div id="finish" role="radiogroup" aria-label="Dock preview color">
+              <span>Dock</span>
+              <input type="radio" name="finish" value="black" aria-label="Black dock" title="Black dock" checked />
+              <input type="radio" name="finish" value="white" aria-label="White dock" title="White dock" />
+            </div>
             <label class="light"
               ><span id="sun"></span
               ><input

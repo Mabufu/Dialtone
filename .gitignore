@@ -9,3 +9,4 @@ __pycache__/
 # Local device configurations
 /layout.json
 /layout-*.json
+/appearance.json

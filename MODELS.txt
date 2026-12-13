@@ -1,8 +1,9 @@
 Dialtone model coverage
 Experimental mappings based on the MiraBox Stream Dock Device SDK and
 Bitfocus. Each entry lists USB vendor ID followed by product IDs in hex.
-A recognized ID also needs a compatible HID interface. No physical devices
-were available for verification. Revisions sharing IDs can behave differently.
+A recognized ID also needs a compatible HID interface. Revisions sharing
+IDs can behave differently. A user tested one physical N3 and reported
+that it worked. The other 13 layouts have only been tested in simulation.
 
 N3          6603:1002,1003   6602:1000,1002,1003,2929   1500:3001
             EEEF:2929   5548:1001

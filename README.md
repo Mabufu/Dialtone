@@ -1,10 +1,20 @@
-# Dialtone
+# <img src="ui/logo.svg" width="44" height="44" align="center" alt="Dialtone logo"> Dialtone
 
 A local Windows x64 controller and visual editor for MiraBox Stream Dock devices. Read [START HERE.txt](START%20HERE.txt) before connecting the device. This is independent software with an experimental USB driver. It does not install a service or flash firmware.
 
 **[Download Dialtone for Windows 10/11 x64](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Windows-x64.zip)** · [N3 preview](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Preview.mp4) · [Source ZIP](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Source.zip) · [Checksums](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/SHA256SUMS.txt)
 
-This is an unsigned prerelease tested with simulated USB inputs. Extract the Windows ZIP before launching `Dialtone.exe`.
+This is an unsigned prerelease. Extract the Windows ZIP before launching `Dialtone.exe`.
+
+## Compatibility and verification
+
+| MiraBox Stream Dock layout | Rotary controls | Hardware testing |
+| --- | --- | --- |
+| **N3** | 3 dials | **User-tested** · Reported working on one physical N3 |
+| N1, N4, N4 Pro, M3, K1 Pro | 1–4 dials | Simulated inputs only |
+| M18, 293, 293 V2.5/V3, 293S, 293S V3, XL, Mini/Mini W, H1 Pro/Pro E | None | Simulated inputs only |
+
+All 14 layouts have automated test coverage. Results can vary by hardware revision and firmware. See [MODELS.txt](MODELS.txt) for USB IDs and known limitations.
 
 ## Choosing a dock and starting at sign-in
 
@@ -67,11 +77,7 @@ python3 tests/rotation.py
 
 The Linux harness simulates system actions and never accesses USB. The Windows icon resource is included for offline builds. Regenerate with `go run github.com/akavel/rsrc@v0.10.2 -ico dialtone.ico -arch amd64` if needed.
 
-## Compatibility and verification
-
-Fourteen layouts cover the models listed in the MiraBox Python Device SDK at the time of this build. The controller uses its own HID implementation. The tests simulate known input codes, image slots, report lengths and hot-plug selection. Real USB compatibility depends on the hardware and firmware. See MODELS.txt for known limitations.
-
-The executable was cross-compiled on Linux. Simulated tests cover input decoding, display packet framing, config persistence, action validation, page switching and local request checks. The browser workflow was exercised in Chromium. The login setting uses an in-memory stand-in in the Linux test harness. Physical USB behavior, Windows login and tray integration, file picking and input injection still require a Windows PC and the actual dock.
+The Windows executable was cross-compiled on Linux. Automated tests cover simulated USB reports, input decoding, display packets, hot-plug selection, saved layouts, action validation, page switching and local request checks. Browser tests run in Chromium. The Linux test harness simulates the startup setting. Check sign-in, tray integration, file picking and keyboard input on your Windows PC.
 
 ## References
 

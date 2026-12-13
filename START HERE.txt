@@ -44,9 +44,9 @@ Dialtone controls one dock at a time. Open the editor and apply your layout
 once for each new model before relying on unattended startup.
 
 FIRST CHECKS
-- This executable is unsigned. Windows may warn you about it. The app was
-  built on Linux and tested with simulated USB reports. Windows sign-in,
-  native Windows actions and physical docks still require a real-device test.
+- This executable is unsigned. Windows may warn you about it. A user
+  reported success on a physical N3. The other 13 layouts have only been
+  tested in simulation. Check sign-in and assigned actions on your PC.
 - Click the connection status for USB details. If disconnected, try a
   direct USB port and another data cable. For troubleshooting, note the
   VID and PID in Device Manager > Properties > Details > Hardware Ids.

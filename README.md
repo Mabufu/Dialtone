@@ -10,18 +10,21 @@
 <p align="center">
   <a href="https://github.com/Mabufu/Dialtone/raw/downloads/v1.0.0/Dialtone-1.0.0-Windows-x64.zip"><strong>Download v1.0.0 for Windows</strong></a> ·
   <a href="https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0">Release notes</a> ·
-  <a href="START%20HERE.txt">Quick start</a> ·
+  <a href="https://github.com/Mabufu/Dialtone/blob/v1.0.0/START%20HERE.txt">Quick start</a> ·
   <a href="MODELS.txt">Supported models</a> ·
   <a href="GUIDE.md">Full guide</a>
 </p>
 
 ![Dialtone in dark mode with a white MiraBox N3, six LCD keys, three dials and the action library](docs/dialtone-n3.png)
 
+**OBS Studio beta** · [Download v1.1.0-beta.1](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.1) · [Setup and preview](GUIDE.md#obs-studio-beta)
+
 ## Features
 
 - **Drag-and-drop editing** lets you assign apps, websites, hotkeys and media controls to keys.
 - **Automatic app icons** show the Windows icon on LCD keys. You can also upload your own artwork.
 - **Assign separate actions** for turning left, turning right and pressing down.
+- **OBS Studio (beta)** controls scenes, streaming, recording, mixer volume, sources, replay and transitions.
 - **Profiles and pages** keep separate layouts for work, streaming and gaming.
 - **Multi-actions** run up to 24 steps from one button, with optional delays.
 - **Light and dark modes** work with black or white dock previews.

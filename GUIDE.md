@@ -10,6 +10,32 @@ Dialtone is an independent Windows controller for MiraBox Stream Dock devices. I
 
 If you already use the build with dark mode and white dock previews, you have the same executable. Your layouts and preferences carry over. For a first installation or an upgrade from an earlier build, follow the [quick start](START%20HERE.txt).
 
+## OBS Studio beta
+
+[Windows beta and source](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.1) · [Full setup instructions](OBS%20SETUP.txt)
+
+**Back up `%APPDATA%\Dialtone` before testing.** Quit Dialtone first. The beta reads your existing layouts. To return to v1.0.0 after adding OBS controls, restore the backup with Dialtone closed.
+
+1. On the same PC, open OBS Studio 28 or newer and go to **Tools → WebSocket Server Settings**. Enable the server, keep authentication enabled and click **Apply**.
+2. Select **Show Connect Info**. Enter the port (usually 4455) and WebSocket password under **Actions → OBS Studio** in Dialtone. Click **Connect**.
+3. Search for **OBS** in Actions. Select a key or dial gesture, choose a command, then pick a name suggested by OBS or enter it manually. Click **Apply changes**.
+
+![Dialtone showing six OBS assignments on a white MiraBox N3](docs/obs-n3.png)
+
+The screenshot uses a simulated N3 and OBS session. The editor shows the program scene and active streaming, recording, replay and Studio Mode indicators. Hardware keys use the artwork and titles you assign.
+
+| Goal | Suggested assignment |
+| --- | --- |
+| Control a microphone | Choose **Audio input** for each dial gesture and select the same microphone three times. Left and right default to −1 and +1 dB. Press toggles mute. |
+| Take a scene live | Enable **Studio Mode**, choose **Preview scene**, then **Transition to program**. **Switch scene** changes program immediately. |
+| Save a highlight | Enable Replay Buffer under **Settings → Output** in OBS. Assign **Start replay buffer** and **Save replay** to separate keys. |
+| Show a camera | Choose **Source visibility**, pick a scene and the camera source, then choose toggle, show or hide. |
+| Control a broadcast | Use separate start and stop keys for streaming or recording. Pause and resume depend on the OBS recording encoder. |
+
+**Test** performs the assigned command in OBS. A physical press takes effect immediately. Check assignments before going live. **Pause actions** lets you identify hardware controls without executing them.
+
+The connection is optional and local to this computer. **Remember** encrypts the connection settings with Windows DPAPI for the current user in `%APPDATA%\Dialtone\obs.dat`. Otherwise, the password lasts only until you quit Dialtone. **Disconnect and forget** clears the saved connection. If OBS restarts, Dialtone reconnects automatically. It never retries a command after losing its reply.
+
 ## Editor appearance
 
 Click the **moon** beside Settings to switch to dark mode, or the **sun** to return to light mode. Use the **Dock** swatches beside brightness to preview a black or white enclosure. Each of the 14 models can have its own finish in either theme.
@@ -57,7 +83,7 @@ The controller uses Windows shell APIs for the primary executable icon or associ
 
 ## Build and test
 
-The app uses only the Go standard library and Windows system DLLs. The editor assets are embedded. The local HTTP server binds to 127.0.0.1 on a random port. Requests to the controller require a per-run token, the expected host and a same-origin POST. There is no cloud account or telemetry.
+The app uses Go, Windows system DLLs and the Gorilla WebSocket library pinned in go.mod. Go downloads the dependency on the first build. The editor assets are embedded. The local HTTP server binds to 127.0.0.1 on a random port. Requests to the controller require a per-run token, the expected host and a same-origin POST. There is no cloud account or telemetry.
 
 On 64-bit Windows with Go 1.24 or newer, run the following from the repository root in PowerShell.
 
@@ -83,13 +109,20 @@ python3 tests/models.py
 python3 tests/appearance.py
 go test -buildvcs=false -c -o rotary-check .
 python3 tests/rotation.py
+# The OBS integration test also requires the Python websockets package (tested with 16.0).
+python3 tests/obs.py
 ```
 
 The Linux harness simulates system actions and never accesses USB. The Windows icon resource is included for offline builds. Regenerate with `go run github.com/akavel/rsrc@v0.10.2 -ico dialtone.ico -arch amd64` if needed.
 
 The Windows executable was cross-compiled on Linux. Automated tests cover simulated USB reports, input decoding, display packets, hot-plug selection, saved layouts, action validation, page switching and local request checks. Browser tests run in Chromium. The Linux test harness simulates the startup setting. Check sign-in, tray integration, file picking and keyboard input on your Windows PC.
 
+The OBS test uses an authenticated local test server and simulated N3 reports. An additional Linux test with OBS Studio 30.2.3 and WebSocket 5.5.2 verified scene switching, input volume and mute, source visibility, preview, transitions, recording and replay. Streaming commands were tested in simulation. Windows password storage and physical dock operation still need a Windows test.
+
 ## References
+
+- [OBS WebSocket protocol](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md)
+- [Gorilla WebSocket](https://github.com/gorilla/websocket), see [license](WEBSOCKET-LICENSE.txt).
 
 - [MiraBox StreamDock Device SDK](https://github.com/MiraboxSpace/StreamDock-Device-SDK), device definitions and firmware variants. See MIRABOX-LICENSE.txt.
 

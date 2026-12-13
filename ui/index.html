@@ -7,6 +7,7 @@
     <link rel="icon" href="/logo.svg" />
     <link rel="stylesheet" href="/style.css" />
     <script src="/icons.js" defer></script>
+    <script src="/obs.js" defer></script>
     <script src="/app.js" defer></script>
   </head>
   <body>
@@ -58,6 +59,11 @@
       </div>
       <aside>
         <h2>Actions</h2>
+        <button id="obsSetup" aria-label="OBS Studio connection">
+          <span id="obsMark"></span><span class="obsSummary"><strong>OBS Studio</strong>
+          <span id="obsScene">Connect</span></span><span id="obsFlags"></span>
+          <span id="obsGear"></span>
+        </button>
         <label id="find"
           ><input type="search" placeholder="Search actions" aria-label="Search actions"
         /></label>

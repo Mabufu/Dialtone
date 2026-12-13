@@ -1,0 +1,55 @@
+Dialtone 1.1.0 beta 1  |  OBS Studio on the same Windows PC
+
+BEFORE TESTING
+Quit Dialtone from the system tray. Back up the entire %APPDATA%\Dialtone
+folder before saving OBS actions. To return to v1.0.0, quit the beta and
+restore your backup before opening the stable app. The stable app cannot
+read OBS assignments. Use a separate folder for the beta executable.
+
+CONNECT
+1. Open OBS Studio 28 or newer. Choose Tools > WebSocket Server Settings.
+2. Enable WebSocket server and keep authentication enabled. Apply the
+   settings. Use Show Connect Info to find the port and server password.
+3. In Dialtone, select OBS Studio at the top of Actions. Enter the port
+   (normally 4455) and the WebSocket password. Click Connect.
+4. Search Actions for OBS. Choose a control, then an OBS action. Select
+   the command, fill in any names and click Apply changes.
+
+Dialtone connects to 127.0.0.1 only. Use the OBS WebSocket password, never
+your stream key. Leave Remember off for a session-only connection. Enable
+Remember to protect your password with Windows DPAPI for this user and
+reconnect after restarting Dialtone. Disconnect and forget deletes the
+saved OBS connection. OBS actions work with the editor tab closed.
+
+TRY A DIAL
+Select a dial, choose Turn left, then Audio input. Choose your microphone.
+Repeat for Turn right and Press. Dialtone suggests -1 dB, +1 dB and toggle
+mute respectively. You can choose steps from 1 to 20 dB in either direction.
+Apply changes and check the volume in the OBS mixer.
+
+OBS CONTROLS
+- Switch scene changes the program immediately. Preview scene and
+  Transition to program require Studio Mode. Select transition changes
+  the transition type without cutting to the preview.
+- Streaming and recording have separate start, stop and toggle actions.
+  Recording also supports pause and resume when the OBS encoder permits.
+- Enable Replay Buffer in OBS Settings > Output. Start the buffer before
+  using Save replay. OBS controls the duration and destination.
+- Source visibility uses a scene and source name. For duplicate sources
+  within one scene, OBS resolves the first match. Use unique names.
+- The editor lists scenes, sources, inputs and transitions. Choose an
+  audio-capable input for mixer controls. Use Refresh lists after edits
+  in OBS. Offline assignments require exact names.
+- Multi-action supports OBS steps alongside existing actions.
+
+SAFETY AND TROUBLESHOOTING
+Test changes actual OBS output. Try it while offline. Hardware buttons
+execute as soon as pressed, including Start stream. Pause actions in
+Dialtone settings to inspect physical inputs without triggering them.
+Use separate Start and Stop actions when the final state matters.
+
+The OBS card shows the current program scene and active live, recording,
+replay and Studio Mode indicators. Allow a few seconds for status changes.
+After a disconnection, Dialtone tries to reconnect. Check OBS before
+repeating an interrupted action. If the password changed, reconnect with
+the new password. Regular buttons remain available without OBS.

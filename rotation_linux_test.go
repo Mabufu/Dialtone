@@ -28,6 +28,9 @@ func TestRotaryEditor(t *testing.T) {
 	a := root.editor(id)
 	a.status.Paused = true
 	root.connection(true, m.USB[0], "")
+	go root.obs.monitor(root.stop)
+	go root.worker()
+	defer close(root.stop)
 	l, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)

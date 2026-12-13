@@ -1,5 +1,11 @@
 Dialtone for MiraBox Stream Dock
-Version 1.0.0   |   Windows 10 / 11 x64
+Version 1.1.0 beta 1   |   Windows 10 / 11 x64
+
+OBS STUDIO BETA
+Before testing, quit Dialtone and back up %APPDATA%\Dialtone. Use a
+separate folder for this beta. Version 1.0.0 cannot read layouts with OBS
+actions. Restore your backup before switching back. See OBS SETUP.txt
+to connect OBS Studio 28 or newer and configure buttons and dials.
 
 INSTALL AND UPGRADE
 1. Quit the old Dialtone from the Windows notification area. Fully quit

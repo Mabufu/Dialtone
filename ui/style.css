@@ -1208,3 +1208,74 @@ dialog::backdrop {
     transform: none;
   }
 }
+
+/* OBS connection and action editor */
+#obsSetup {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 9px 11px;
+  text-align: left;
+  gap: 10px;
+}
+#obsMark, #obsGear, #obsScene {
+  color: var(--muted);
+}
+#obsSetup.connected #obsMark {
+  color: #138961;
+}
+[data-theme='dark'] #obsSetup.connected #obsMark {
+  color: #59edb4;
+}
+.obsSummary {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  font-size: 13px;
+}
+#obsScene {
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#obsFlags {
+  max-width: 88px;
+  white-space: normal;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+#obsFlags.active {
+  color: var(--danger);
+}
+.obsFields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+}
+.obsFields input, .obsFields select {
+  flex: 1 1 140px;
+}
+.obsFields select:first-child {
+  flex-basis: 192px;
+}
+.obsFooter {
+  width: 100%;
+  font-weight: 400;
+  flex-wrap: wrap;
+}
+.obsFooter button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.obsFooter button[hidden] {
+  display: none;
+}
+.steps .row:has(.obsFields) {
+  align-items: flex-start;
+}

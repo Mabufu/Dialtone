@@ -10,3 +10,6 @@ __pycache__/
 /layout.json
 /layout-*.json
 /appearance.json
+
+/obs.dat
+/obs.dat.new

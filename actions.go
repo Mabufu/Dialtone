@@ -92,6 +92,9 @@ func (s Step) valid(macro bool) error {
 		return errors.New("invalid action value")
 	}
 	switch s.Kind {
+	case "obs":
+		_, err := parseOBS(s.Value)
+		return err
 	case "media":
 		if media[s.Value] != 0 {
 			return nil
@@ -261,6 +264,11 @@ func (a *app) worker() {
 					case <-a.stop:
 						return
 					case <-time.After(time.Duration(ms) * time.Millisecond):
+					}
+				} else if s.Kind == "obs" {
+					if err := a.obs.perform(s.Value); err != nil {
+						job.owner.notice(err.Error())
+						break
 					}
 				} else if err := perform(s); err != nil {
 					job.owner.notice(err.Error())

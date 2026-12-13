@@ -57,6 +57,8 @@ const media = [
   'Mute',
 ];
 const actions = {
+  ...obsShortcuts,
+  obs: ['OBS Studio', 'screen', 3, JSON.stringify({ op: 'SetCurrentProgramScene' })],
   hotkey: ['Hotkey', 'hotkey', 1, ''],
   open: ['Open app or file', 'open', 3, ''],
   web: ['Website', 'web', 0, 'https://'],
@@ -74,6 +76,7 @@ const actions = {
 const groups = {
   System: ['hotkey', 'open', 'web', 'text'],
   'Audio & media': ['media', 'volume', 'mute'],
+  'OBS Studio': Object.keys(obsShortcuts),
   Navigation: ['page', 'prev', 'next'],
   Automation: ['macro'],
 };
@@ -548,13 +551,16 @@ $('#sun').innerHTML = icon('sun');
 $('#manage').innerHTML = icon('dots');
 $('#settings').innerHTML = icon('gear', 20);
 $('#find').insertAdjacentHTML('afterbegin', icon('search'));
+$('#obsSetup').onclick = obsSetup;
+$('#obsMark').innerHTML = icon('broadcast', 21);
+$('#obsGear').innerHTML = icon('gear', 16);
 function library() {
   const query = $('#find input').value.toLowerCase().trim();
   const panel = $('#library');
   panel.innerHTML = '';
   for (const [group, types] of Object.entries(groups)) {
     const list = types.filter((t) =>
-      (actions[t][0] + ' ' + group + ' ' + (t === 'media' ? media.join(' ') : ''))
+      (actions[t][0] + ' ' + group + ' ' + (t === 'media' ? media.join(' ') : obsTerms[t] || ''))
         .toLowerCase()
         .includes(query),
     );
@@ -595,6 +601,17 @@ function assign(type) {
     c,
     val,
   );
+  if (Object.hasOwn(obsShortcuts, type)) {
+    k.kind = 'obs';
+    const binding = JSON.parse(k.value);
+    if (type === 'ToggleInputMute' && isDial(selected) && gesture(selected) !== 1) {
+      binding.op = 'AdjustVolume';
+      binding.db = gesture(selected) === 0 ? -1 : 1;
+      k.value = JSON.stringify(binding);
+      k.icon = 'volume';
+    }
+    k.label = obsTitle(binding);
+  }
   if (type === 'open' && isLCD(selected)) {
     k.label = '';
     k.appIcon = true;
@@ -631,6 +648,7 @@ function capture(e) {
   e.target.dispatchEvent(new Event('input'));
 }
 function valueField(container, s) {
+  if (s.kind === 'obs') return obsField(container, s);
   const val = esc(s.value);
   const lcdField = isLCD(selected) && s === current();
   if (s.kind === 'media')
@@ -800,9 +818,10 @@ function edit() {
   if (hasValue)
     html +=
       '<div class="field ' +
-      (lcd ? 'full' : '') +
+      (lcd || k.kind === 'obs' ? 'full' : '') +
       '"><div class="row">' +
       {
+        obs: 'OBS command',
         hotkey: 'Shortcut',
         media: 'Command',
         web: 'URL',
@@ -831,6 +850,10 @@ function edit() {
   $('#test').onclick = async () => {
     if (k.kind === 'page') return switchTo(k.value);
     if (k.kind === 'prev' || k.kind === 'next') return turn(k.kind === 'next' ? 1 : -1);
+    if (k.kind === 'obs' || k.steps?.some((s) => s.kind === 'obs')) {
+      if (!obsState.Connected) return obsSetup();
+      if (!confirm('Run this in OBS now? This can change your live output, start or stop streaming, or affect recordings.')) return;
+    }
     if (k.kind === 'text' || k.kind === 'hotkey' || k.kind === 'macro') {
       if (!confirm('Run this action in 3 seconds? Switch to the target window after clicking OK.'))
         return;
@@ -877,7 +900,7 @@ function edit() {
         '<select aria-label="Step ' +
         (i + 1) +
         '" class="kind">' +
-        ['hotkey', 'open', 'web', 'text', 'media', 'delay']
+        ['hotkey', 'open', 'web', 'text', 'media', 'obs', 'delay']
           .map(
             (t) =>
               '<option value="' +
@@ -1177,6 +1200,7 @@ function diagnostics(st) {
 function update(st) {
   if (ready && st.Event < status.Event) return;
   diagnostics(st);
+  showOBS(st.OBS);
   $('#connection').classList.toggle('on', st.Online);
   $('#connection span').textContent = st.Paused
     ? 'Actions paused'

@@ -20,12 +20,14 @@ import (
 var assets embed.FS
 
 type Status struct {
+	OBS                                       obsStatus
 	Inputs                                    []int `json:"Inputs,omitempty"`
 	Online, Paused                            bool
 	Device, Detail, Active, Message, Attached string
 	Revision, Event, Input, Alert             int
 }
 type app struct {
+	obs        obsClient
 	appearance appearance
 	peers      map[string]*app
 	modelID    string
@@ -47,6 +49,7 @@ func (a *app) editor(id string) *app {
 func newController(dir string) (*app, error) {
 	a := &app{peers: make(map[string]*app), stop: make(chan struct{}), done: make(chan struct{}), queue: make(chan actionJob, 32)}
 	a.appearance.load(dir)
+	a.obs.load(dir)
 	for _, m := range models {
 		target := a
 		file := "layout.json"
@@ -164,6 +167,9 @@ func (a *app) routes(host, token string) http.Handler {
 			Dark, White *bool
 			After       *int
 			Wait        bool
+			Login       obsLogin
+			Remember    bool
+			List, Scene string
 		}
 		err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 17<<20)).Decode(&req)
 		if err != nil {
@@ -197,6 +203,7 @@ func (a *app) routes(host, token string) http.Handler {
 		case "/state", "/status":
 			target.mu.Lock()
 			st := target.status
+			st.OBS = a.obs.state()
 			if r.URL.Path == "/status" && req.After != nil {
 				st.Inputs = target.inputs.since(*req.After, st.Event)
 			}
@@ -214,6 +221,14 @@ func (a *app) routes(host, token string) http.Handler {
 				result = map[string]any{"config": target.cfg, "status": st, "model": byName(target.modelID), "models": models, "appearance": a.appearance.get(target.modelID)}
 			}
 			target.mu.Unlock()
+		case "/obs/connect":
+			if req.Enabled == nil {
+				err = fmt.Errorf("choose Connect or Disconnect")
+			} else {
+				result, err = a.obs.configure(*req.Enabled, req.Login, req.Remember)
+			}
+		case "/obs/list":
+			result, err = a.obs.choices(req.List, req.Scene)
 		case "/appearance":
 			result, err = a.appearance.set(target.modelID, req.Dark, req.White)
 		case "/startup":
@@ -283,6 +298,7 @@ func start() error {
 		started = true
 		go a.watch()
 		go a.worker()
+		go a.obs.monitor(a.stop)
 	})
 	srv.Close()
 	if !started {

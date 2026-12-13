@@ -21,7 +21,7 @@
 
 - **Drag-and-drop editing** lets you assign apps, websites, hotkeys and media controls to keys.
 - **Automatic app icons** show the Windows icon on LCD keys. You can also upload your own artwork.
-- **Animated dials** mirror each turn. Assign separate actions for turning left, turning right and pressing down.
+- **Assign separate actions** for turning left, turning right and pressing down.
 - **Profiles and pages** keep separate layouts for work, streaming and gaming.
 - **Multi-actions** run up to 24 steps from one button, with optional delays.
 - **Light and dark modes** work with black or white dock previews.

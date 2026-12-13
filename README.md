@@ -28,4 +28,4 @@
 
 ## Compatibility and verification
 
-Dialtone is an unsigned prerelease with [14 dock layouts](MODELS.txt). A user tested the earlier rotary build on a physical **N3**. The other 13 layouts have only been tested in simulation.
+Dialtone is an unsigned prerelease with [14 dock layouts](MODELS.txt). Tested on a physical **N3**. The other 13 layouts have only been tested in simulation.

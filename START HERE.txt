@@ -1,0 +1,58 @@
+Dialtone for MiraBox Stream Dock
+Windows 10 / 11 x64   |   Experimental multi-model build
+
+INSTALL AND UPGRADE
+1. Quit the old Dialtone from the Windows notification area. Fully quit
+   MiraBox Stream Dock and other controllers. Close old editor tabs.
+2. Extract the ZIP to a folder you plan to keep. Launch Dialtone.exe as a
+   normal user. A local editor opens in your default browser. Use a recent
+   Edge or Chrome. There is no need to install a driver or change firmware.
+3. Connect one dock with a USB data cable. Dialtone checks its USB ID and
+   HID report size, then loads the matching layout. Use the dropdown to
+   prepare another model offline. The current N3 layout stays in layout.json.
+4. Select the gear and choose Pause actions to identify buttons safely.
+   Press each control and check its name. Choose Resume actions when done.
+5. Drag or click an action, edit its settings and click Apply changes.
+   For dials, choose a direction or press before assigning the action.
+   Browse for an executable under Open app or file to use its Windows icon.
+   Use Edit icon > Use Windows icon to restore or refresh the icon.
+
+ROTARY FEEDBACK
+Turn a dial while the editor is open to see its marker move in the same
+direction. Pressing the dial gives a brief highlight. The marker shows
+relative movement and can turn continuously, even at a volume limit.
+Choose Pause actions to try this without running your assigned actions.
+With reduced motion enabled, the marker jumps directly to its new angle.
+
+START WITH WINDOWS
+When upgrading, replace Dialtone.exe in its current folder to keep your
+existing startup entry working.
+Once the app is in its permanent folder, click the gear and check
+"Start Dialtone when I sign in to Windows". It starts in the tray for your
+Windows account, with the browser closed. This setting takes effect
+immediately. Uncheck it to disable automatic startup. If you move the app,
+turn it off first and enable it again from the new location.
+
+Use the tray icon to reopen the editor. Right-click the icon to quit.
+If Windows blocks startup, check Settings > Apps > Startup. Disable the
+vendor software's own startup option to prevent USB conflicts.
+
+SUPPORTED LAYOUTS
+N1, N3, N4, N4 Pro, M3, M18, 293, 293 V2.5 / V3, 293S, 293S V3, XL,
+Mini / Mini W, K1 Pro and H1 Pro / Pro E. See MODELS.txt for limitations.
+Dialtone controls one dock at a time. Open the editor and apply your layout
+once for each new model before relying on unattended startup.
+
+FIRST CHECKS
+- This executable is unsigned. Windows may warn you about it. The app was
+  built on Linux and tested with simulated USB reports. Windows sign-in,
+  native Windows actions and physical docks still require a real-device test.
+- Click the connection status for USB details. If disconnected, try a
+  direct USB port and another data cable. For troubleshooting, note the
+  VID and PID in Device Manager > Properties > Details > Hardware Ids.
+- Use LCD image rotation in Settings if needed. N3 and H1 Pro also have a
+  legacy display option. Apply changes after editing display settings.
+- Test runs the action for real. Text, hotkey and multi-action tests give
+  you three seconds to focus the target window. Avoid storing passwords.
+  Back up %APPDATA%\Dialtone while the app is closed. Layouts are plain
+  JSON and can launch programs, so use only trusted layouts.

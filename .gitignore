@@ -1,0 +1,11 @@
+# Local builds and tests
+*.exe
+*.test
+*.zip
+/editor-check
+/rotary-check
+__pycache__/
+*.pyc
+# Local device configurations
+/layout.json
+/layout-*.json

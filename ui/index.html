@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dialtone · MiraBox</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/icons.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="/logo.svg" width="33" height="33" alt="" /><strong>Dialtone</strong> <i></i
+      ><select class="model" id="model" aria-label="MiraBox model"></select>
+      <button id="connection" class="quiet"><b></b><span>Checking USB</span></button>
+      <div class="grow"></div>
+      <span id="saved"></span>
+      <button id="save" class="primary" disabled>Apply changes</button>
+      <button id="settings" title="Settings" aria-label="Settings"></button>
+    </header>
+    <main>
+      <div id="workspace">
+        <section id="canvas">
+          <div class="tools">
+            <button id="profileMenu" title="Profiles"></button>
+            <button
+              id="manage"
+              class="quiet"
+              title="Manage profiles"
+              aria-label="Manage profiles"
+            ></button>
+            <div class="grow"></div>
+            <label class="light"
+              ><span id="sun"></span
+              ><input
+                type="range"
+                aria-label="Brightness"
+                id="brightness"
+                min="1"
+                max="100" /><output></output
+            ></label>
+          </div>
+          <div id="deck">
+            <div id="pad"></div>
+            <div id="extra"></div>
+            <div id="dials"></div>
+          </div>
+          <nav id="pages" aria-label="Pages"></nav>
+        </section>
+        <section id="editor"></section>
+      </div>
+      <aside>
+        <h2>Actions</h2>
+        <label id="find"
+          ><input type="search" placeholder="Search actions" aria-label="Search actions"
+        /></label>
+        <div id="library"></div>
+        <div class="hint">Drag onto a control or click to assign.</div>
+      </aside>
+    </main>
+    <dialog><div id="modal"></div></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

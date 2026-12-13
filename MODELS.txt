@@ -1,0 +1,45 @@
+Dialtone model coverage
+Experimental mappings based on the MiraBox Stream Dock Device SDK and
+Bitfocus. Each entry lists USB vendor ID followed by product IDs in hex.
+A recognized ID also needs a compatible HID interface. No physical devices
+were available for verification. Revisions sharing IDs can behave differently.
+
+N3          6603:1002,1003   6602:1000,1002,1003,2929   1500:3001
+            EEEF:2929   5548:1001
+            Six LCD keys, three round buttons and three dials.
+            The legacy option uses 60 px icons instead of 64 px.
+N1          6603:1000,1011
+            Fifteen main keys, two upper keys and a dial with an image
+            for its press action. Use Dock mode if available.
+N4          6602:1001   6603:1007
+N4 Pro      5548:1008,1021,1023
+            Ten main keys, four wide touch regions, left and right swipe
+            events and four dials. Requires discrete touch and swipe events.
+            Continuous touch coordinates are ignored.
+M3          5548:1020,1032
+            Fifteen keys and three dials.
+M18         6603:1009,1012   5548:1000
+            Fifteen keys and three buttons.
+293         5500:1001
+293 V2.5/V3 6603:1005,1006,1010
+            Fifteen keys. The original 293 uses 513-byte reports.
+293S        5548:6670
+293S V3     6603:1014   6602:1014   1500:3003
+            Fifteen keys plus three side images. Side positions are
+            display-only on some firmware. Original 293S uses 513-byte reports.
+XL          5548:1028,1031
+            32 LCD keys and two three-way switches.
+Mini/Mini W 5548:1036,1037
+            Six LCD keys and two three-way switches. USB HID only.
+K1 Pro      6603:1015,1019   5548:1025
+            Six LCD keys and three dials. HID report ID 4.
+H1 Pro/E    5548:1030,1033
+            Twelve keys. Use key mode. Choose legacy format for older
+            firmware using 70 px icons. Newer firmware uses 64 px icons.
+
+Each dial has three assignable actions for left, press and right.
+Switch and gesture buttons may be grouped together in the editor.
+Most models use 1025-byte output reports, including the report ID.
+Use a wired connection. Automatic firmware mode switching, side LED effects,
+animated backgrounds, built-in keyboard or calculator skins, vendor plugins,
+capture cards and HDMI equipment are outside this build's scope.

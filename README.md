@@ -1,3 +1,8 @@
+<h1 align="center">
+  <img src="docs/logo.svg" width="104" height="104" alt=""><br>
+  Dialtone
+</h1>
+
 # <img src="ui/logo.svg" width="44" height="44" align="center" alt="Dialtone logo"> Dialtone
 
 A local Windows x64 controller and visual editor for MiraBox Stream Dock devices. Read [START HERE.txt](START%20HERE.txt) before connecting the device. This is independent software with an experimental USB driver. It does not install a service or flash firmware.

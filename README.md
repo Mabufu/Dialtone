@@ -2,6 +2,10 @@
 
 A local Windows x64 controller and visual editor for MiraBox Stream Dock devices. Read [START HERE.txt](START%20HERE.txt) before connecting the device. This is independent software with an experimental USB driver. It does not install a service or flash firmware.
 
+**[Download Dialtone for Windows 10/11 x64](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Windows-x64.zip)** · [N3 preview](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Preview.mp4) · [Source ZIP](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/Dialtone-Rotary-Source.zip) · [Checksums](https://github.com/Mabufu/Dialtone/raw/693839621772a92c6f9da08a4a1d0860b87c3aec/SHA256SUMS.txt)
+
+This is an unsigned prerelease tested with simulated USB inputs. Extract the Windows ZIP before launching `Dialtone.exe`.
+
 ## Choosing a dock and starting at sign-in
 
 The dropdown selects a model for offline editing. Connecting a recognized USB dock loads its model automatically when no edits are pending. If a draft is open, apply the draft and select the connected model. Each layout has its own profiles and revision counter. The original N3 file stays at `%APPDATA%\Dialtone\layout.json`. Other layouts use `layout-<model>.json` in the same directory. One dock can be active at a time. See [MODELS.txt](MODELS.txt) for USB IDs and revision notes.

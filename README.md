@@ -10,7 +10,7 @@ This is an unsigned prerelease. Extract the Windows ZIP before launching `Dialto
 
 | MiraBox Stream Dock layout | Rotary controls | Hardware testing |
 | --- | --- | --- |
-| **N3** | 3 dials | **User-tested** · Reported working on one physical N3 |
+| **N3** | 3 dials | **User-tested** · Reported working on one physical N3. |
 | N1, N4, N4 Pro, M3, K1 Pro | 1–4 dials | Simulated inputs only |
 | M18, 293, 293 V2.5/V3, 293S, 293S V3, XL, Mini/Mini W, H1 Pro/Pro E | None | Simulated inputs only |
 

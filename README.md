@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Mabufu/Dialtone/releases"><strong>Windows releases</strong></a> ·
+  <a href="https://github.com/Mabufu/Dialtone/raw/downloads/v1.0.0/Dialtone-1.0.0-Windows-x64.zip"><strong>Download v1.0.0 for Windows</strong></a> ·
+  <a href="https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0">Release notes</a> ·
   <a href="START%20HERE.txt">Quick start</a> ·
   <a href="MODELS.txt">Supported models</a> ·
   <a href="GUIDE.md">Full guide</a>
@@ -28,4 +29,4 @@
 
 ## Compatibility and verification
 
-Dialtone is an unsigned prerelease with [14 dock layouts](MODELS.txt). Tested on a physical **N3**. The other 13 layouts have only been tested in simulation.
+Dialtone 1.0.0 is unsigned and includes [14 dock layouts](MODELS.txt). Tested on a physical **N3**. The other 13 layouts have only been tested in simulation.

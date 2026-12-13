@@ -4,6 +4,12 @@
 
 Dialtone is an independent Windows controller for MiraBox Stream Dock devices. It runs locally without a cloud account, a system service or a firmware update.
 
+## Dialtone 1.0.0 for Windows
+
+[Download the Windows x64 ZIP](https://github.com/Mabufu/Dialtone/raw/downloads/v1.0.0/Dialtone-1.0.0-Windows-x64.zip) · [Release notes](https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0) · [SHA-256 checksums](https://github.com/Mabufu/Dialtone/raw/downloads/v1.0.0/SHA256SUMS.txt)
+
+If you already use the build with dark mode and white dock previews, you have the same executable. Your layouts and preferences carry over. For a first installation or an upgrade from an earlier build, follow the [quick start](START%20HERE.txt).
+
 ## Editor appearance
 
 Click the **moon** beside Settings to switch to dark mode, or the **sun** to return to light mode. Use the **Dock** swatches beside brightness to preview a black or white enclosure. Each of the 14 models can have its own finish in either theme.

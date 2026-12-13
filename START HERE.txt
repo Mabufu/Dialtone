@@ -1,5 +1,5 @@
 Dialtone for MiraBox Stream Dock
-Windows 10 / 11 x64   |   Experimental multi-model build
+Version 1.0.0   |   Windows 10 / 11 x64
 
 INSTALL AND UPGRADE
 1. Quit the old Dialtone from the Windows notification area. Fully quit

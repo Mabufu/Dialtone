@@ -1,0 +1,3 @@
+b63dff44a19a8b06996478e88886577042a004266c26e1c522f78ab89652df6e  Dialtone-Rotary-Source.zip
+5c883cf5b6d20541a3499b670d6bd03fc7ea9ded73f44dab4f0141a5321c063a  Dialtone-Rotary-Windows-x64.zip
+6bb9ce1111f219a3cf1214986883ebfa1839e1e51a0d8609c4bbbebbee74f0e5  Dialtone-Rotary-Preview.mp4

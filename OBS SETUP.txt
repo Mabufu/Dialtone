@@ -1,4 +1,4 @@
-Dialtone 1.1.0 beta 1  |  OBS Studio on the same Windows PC
+Dialtone 1.1.0 beta 2  |  OBS Studio on the same Windows PC
 
 BEFORE TESTING
 Quit Dialtone from the system tray. Back up the entire %APPDATA%\Dialtone

@@ -32,59 +32,55 @@ def exercise(browser, model, codes):
         proc.stdin.write("\n".join(inputs) + "\n")
         proc.stdin.flush()
 
-    def settled(index, angle):
-        page.wait_for_function("""([index,angle])=>{
-          const m=dialMotion.get(index)
-          return m && !m.frame && m.rotor.isConnected &&
-            m.rotor.style.transform==='rotate('+angle+'deg)'
-        }""",arg=[index,angle])
+    def check_inputs(indices, *inputs):
+        send(*inputs)
+        hit = re.compile(r"\bhit\b")
+        for index in indices:
+            expect(page.locator(".dial").nth(index)).to_have_class(hit)
+        expect(page.locator(".dial.hit")).to_have_count(len(indices))
+        expect(page.locator(".dial.hit")).to_have_count(0)
+        assert page.evaluate("!window.dialMoved"), (model, inputs)
 
     try:
         page.goto(proc.stdout.readline().strip())
         expect(page.locator("#saved")).to_have_text("Saved locally")
         expect(page.locator("#model")).to_have_value(model)
         expect(page.locator("#connection span")).to_have_text("Actions paused")
+        # Sample the entire gesture, including the brief input highlight.
+        page.evaluate("""()=>{
+          const pose = () => JSON.stringify(Array.from(document.querySelectorAll('.dial'), d =>
+            [d, ...d.children].map(el => [null, '::before', '::after'].map(pseudo => {
+              const css = getComputedStyle(el, pseudo);
+              return [css.transform, css.rotate, css.scale];
+            }))
+          ));
+          const initial = pose();
+          window.dialMoved = false;
+          function sample() {
+            if (pose() !== initial) window.dialMoved = true;
+            requestAnimationFrame(sample);
+          }
+          sample();
+        }""")
+        expect(page.locator("#deck")).to_have_attribute("data-finish", "black")
+        check_inputs([0], right)
+        check_inputs([0], left, left, left, left)
+        check_inputs([0], press)
         page.click("#theme")
         page.check('#finish [value="white"]')
         expect(page.locator("#deck")).to_have_attribute("data-finish", "white")
-        settled(0,0)
-        # Record intermediate frames as well as the final position.
-        page.evaluate("""()=>{
-          window.samples=[]
-          function read(){
-            samples.push(dialMotion.get(0).angle)
-            if(samples.length<150)requestAnimationFrame(read)
-          }
-          read()
-        }""")
-        send(right)
-        settled(0,15)
-        assert page.evaluate("samples.some(v=>v>0 && v<15)")
-        send(left,left,left,left)
-        settled(0,-45)
-        send(press)
-        expect(page.locator(".dial").first).to_have_class(re.compile(r"\bhit\b"))
-        settled(0,-45)
-        send(*([right]*10+[left]*3))
-        # Redrawing the editor during a turn must preserve the motion.
-        page.locator(".dial").first.click()
-        settled(0,60)
-        if model=="n3":
-            send("91","60","91","60","91","51")
-            settled(0,75)
-            settled(1,45)
-            settled(2,-30)
-            page.click("#after")
-            settled(0,75)
-            settled(1,45)
-            settled(2,-30)
-        if model=="n1":
+        check_inputs([0], *([right] * 10 + [left] * 3))
+        if model == "n3":
+            check_inputs([1], "91")
+            check_inputs([2], "60")
+            page.locator(".dial").first.click()
+            check_inputs([0, 1, 2], "91", "60", "91", "60", "91", "51")
+        if model == "n1":
             assert page.locator(".dial canvas").evaluate("el=>getComputedStyle(el).transform==='none'")
         page.emulate_media(reduced_motion="reduce")
-        send(right,right)
-        settled(0,105 if model=="n3" else 90)
+        check_inputs([0], right, right)
         assert not errors, errors
-        print(model, "rotation passed", flush=True)
+        print(model, "static dial feedback passed", flush=True)
     finally:
         page.close()
         proc.stdin.close()

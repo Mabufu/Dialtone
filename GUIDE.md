@@ -12,7 +12,7 @@ If you already use the build with dark mode and white dock previews, you have th
 
 ## OBS Studio beta
 
-[Windows beta and source](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.1) · [Full setup instructions](OBS%20SETUP.txt)
+[Windows beta and source](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.2) · [Full setup instructions](OBS%20SETUP.txt)
 
 **Back up `%APPDATA%\Dialtone` before testing.** Quit Dialtone first. The beta reads your existing layouts. To return to v1.0.0 after adding OBS controls, restore the backup with Dialtone closed.
 

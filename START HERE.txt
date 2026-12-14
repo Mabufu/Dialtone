@@ -1,5 +1,5 @@
 Dialtone for MiraBox Stream Dock
-Version 1.1.0 beta 1   |   Windows 10 / 11 x64
+Version 1.1.0 beta 2   |   Windows 10 / 11 x64
 
 OBS STUDIO BETA
 Before testing, quit Dialtone and back up %APPDATA%\Dialtone. Use a
@@ -30,11 +30,9 @@ preview. Your theme applies to all models. Each model remembers its own
 finish. Both settings save immediately and leave the LCD images unchanged.
 
 ROTARY FEEDBACK
-Turn a dial while the editor is open to see its marker move in the same
-direction. Pressing the dial gives a brief highlight. The marker shows
-relative movement and can turn continuously, even at a volume limit.
-Choose Pause actions to try this without running your assigned actions.
-With reduced motion enabled, the marker jumps directly to its new angle.
+Turning or pressing a dial briefly highlights it in the editor. The
+marker stays fixed. Choose Pause actions to check which dial you are
+using without running its assigned actions.
 
 START WITH WINDOWS
 When upgrading, replace Dialtone.exe in its current folder to keep your

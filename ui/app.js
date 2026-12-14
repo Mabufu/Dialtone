@@ -371,67 +371,15 @@ async function paint(canvas, k, size = 192, rotation = 0, height = size) {
   ctx.textAlign = 'center';
   ctx.fillText(k.label, 48, k.icon === 'none' && !k.art ? 53 : 84, 88);
 }
-// A relative encoder has no absolute angle. Animate one visual step per
-// detent, preserving the current angle across selection and page redraws.
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const dialMotion = new Map();
-function attachRotor(button, index) {
-  const rotor = document.createElement('span');
-  rotor.className = 'rotor';
-  rotor.setAttribute('aria-hidden', 'true');
-  button.append(rotor);
-  let motion = dialMotion.get(index);
-  if (!motion) {
-    motion = { angle: 0, steps: [], frame: 0 };
-    dialMotion.set(index, motion);
-  }
-  motion.rotor = rotor;
-  rotor.style.transform = 'rotate(' + motion.angle + 'deg)';
-}
-
-function turnDial(index, delta) {
-  const motion = dialMotion.get(index);
-  if (!motion) return;
-  // Coalesce adjacent turns, but show a reversal even when both
-  // directions arrive together in the same USB burst.
-  const last = motion.steps.length - 1;
-  if (last >= 0 && Math.sign(motion.steps[last]) === delta) motion.steps[last] += delta;
-  else motion.steps.push(delta);
-  if (motion.frame) return;
-  let previous = performance.now();
-  function advance(now) {
-    const elapsed = Math.max(0, now - previous);
-    previous = now;
-    const pending = motion.steps;
-    if (reduceMotion.matches || document.hidden || elapsed > 250 || pending.length > 5) {
-      motion.angle += pending.reduce((sum, n) => sum + n, 0) * 15;
-      pending.length = 0;
-    } else {
-      // Exponential settling is independent of the screen refresh rate.
-      // Speed up a queued change of direction to avoid trailing the hand.
-      const fraction = 1 - Math.exp(-elapsed / (pending.length > 1 ? 13 : 38));
-      const amount = Math.abs(pending[0]) < 0.015 ? pending[0] : pending[0] * fraction;
-      motion.angle += amount * 15;
-      pending[0] -= amount;
-      if (pending[0] === 0) pending.shift();
-    }
-    if (!pending.length) motion.angle = Math.round(motion.angle) % 360;
-    motion.rotor.style.transform = 'rotate(' + motion.angle + 'deg)';
-    motion.frame = pending.length ? requestAnimationFrame(advance) : 0;
-  }
-  motion.frame = requestAnimationFrame(advance);
-}
 
 function showInput(index) {
-  if (isDial(index) && gesture(index) !== 1) {
-    turnDial(dialIndex(index), gesture(index) === 0 ? -1 : 1);
-    return;
-  }
-  const button = $('[data-index="' + index + '"]');
+  // Each dial renders one button for its left, press and right gestures.
+  const target = isDial(index) ? index - gesture(index) + 1 : index;
+  const button = $('[data-index="' + target + '"]');
   if (!button) return;
   button.classList.add('hit');
   clearTimeout(button.hitTimer);
-  button.hitTimer = setTimeout(() => button.classList.remove('hit'), 200);
+  button.hitTimer = setTimeout(() => button.classList.remove('hit'), isDial(index) ? 260 : 200);
 }
 
 function drawDeck() {
@@ -451,7 +399,6 @@ function drawDeck() {
     const active = i === selected || (isDial(i) && dialIndex(selected) === dialIndex(i));
     b.className = (isDial(i) ? 'dial' : isLCD(i) ? 'lcd' : 'round') + (active ? ' selected' : '');
     b.dataset.index = i;
-    if (isDial(i)) attachRotor(b, dialIndex(i));
     b.title = control(i) + ' · ' + (k.label || nameOf(k));
     if (isDial(i))
       b.title =

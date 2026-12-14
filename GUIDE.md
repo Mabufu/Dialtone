@@ -46,7 +46,7 @@ Dialtone saves these choices immediately in `%APPDATA%\Dialtone\appearance.json`
 
 | MiraBox Stream Dock layout | Rotary controls | Hardware testing |
 | --- | --- | --- |
-| **N3** | 3 dials | **User-tested** · One physical N3 reported working with the earlier rotary build. |
+| **N3** | 3 dials | **User-tested** · One physical N3 reported working. |
 | N1, N4, N4 Pro, M3, K1 Pro | 1–4 dials | Simulated inputs only |
 | M18, 293, 293 V2.5/V3, 293S, 293S V3, XL, Mini/Mini W, H1 Pro/Pro E | None | Simulated inputs only |
 

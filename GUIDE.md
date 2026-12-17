@@ -12,7 +12,7 @@ If you already use the build with dark mode and white dock previews, you have th
 
 ## OBS Studio beta
 
-[Windows beta and source](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.2) · [Full setup instructions](OBS%20SETUP.txt)
+[Windows beta and source](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.3) · [Full setup instructions](OBS%20SETUP.txt)
 
 **Back up `%APPDATA%\Dialtone` before testing.** Quit Dialtone first. The beta reads your existing layouts. To return to v1.0.0 after adding OBS controls, restore the backup with Dialtone closed.
 
@@ -57,6 +57,12 @@ All 14 layouts have automated test coverage. Results can vary by hardware revisi
 The dropdown selects a model for offline editing. Connecting a recognized USB dock loads its model automatically when no edits are pending. If a draft is open, apply the draft and select the connected model. Each layout has its own profiles and revision counter. The original N3 file stays at `%APPDATA%\Dialtone\layout.json`. Other layouts use `layout-<model>.json` in the same directory. One dock can be active at a time. See [MODELS.txt](MODELS.txt) for USB IDs and revision notes.
 
 Open Settings and enable **Start Dialtone when I sign in to Windows**. The setting defaults to off and takes effect separately from saving layouts. It adds the quoted path to the current executable with `--tray` to the current user's `Software\Microsoft\Windows\CurrentVersion\Run` key as the Dialtone value. Signing in starts the controller without launching the browser. Uncheck the setting before uninstalling or moving the executable.
+
+## Windows volume in games
+
+In Beta 3, **Volume up**, **Volume down** and **Mute** under **Audio & media** control the default Windows playback device through Core Audio. Existing buttons, dials and multi-actions use this automatically. Each turn changes the volume by two percentage points. Mute stays on until you toggle it. OBS audio actions still control the selected OBS input.
+
+To test, play audio at a comfortable level, focus the game and turn the dial down several clicks. The Windows volume overlay may stay hidden. If the Windows slider changes but the game sounds the same, check the game's output in **Settings → System → Sound** and the app volume mixer. Games using a separate output or exclusive audio may respond differently.
 
 ## Automatic app icons
 

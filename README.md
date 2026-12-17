@@ -17,7 +17,7 @@
 
 ![Dialtone in dark mode with a white MiraBox N3, six LCD keys, three dials and the action library](docs/dialtone-n3.png)
 
-**OBS Studio beta** · [Download v1.1.0-beta.2](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.2) · [Setup and preview](GUIDE.md#obs-studio-beta)
+**OBS Studio beta** · [Download v1.1.0-beta.3](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.3) · [Setup and preview](GUIDE.md#obs-studio-beta)
 
 ## Features
 

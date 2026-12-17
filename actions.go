@@ -60,7 +60,12 @@ func (c *Config) page(id string) *Page {
 	return nil
 }
 
-var media = map[string]uint16{"Play / pause": 0xb3, "Next track": 0xb0, "Previous track": 0xb1, "Stop": 0xb2, "Volume up": 0xaf, "Volume down": 0xae, "Mute": 0xad}
+var playbackKeys = map[string]uint16{"Play / pause": 0xb3, "Next track": 0xb0, "Previous track": 0xb1, "Stop": 0xb2}
+
+func isOutputVolume(value string) bool {
+	return value == "Volume up" || value == "Volume down" || value == "Mute"
+}
+
 var vk = map[string]uint16{"Ctrl": 17, "Alt": 18, "Shift": 16, "Win": 91, "Enter": 13, "Esc": 27, "Space": 32, "Tab": 9, "Backspace": 8, "Delete": 46, "Insert": 45, "Home": 36, "End": 35, "PageUp": 33, "PageDown": 34, "Left": 37, "Up": 38, "Right": 39, "Down": 40, "PrintScreen": 44, "Minus": 189, "Equal": 187, "Comma": 188, "Period": 190, "Slash": 191, "Semicolon": 186, "Quote": 222, "BracketLeft": 219, "BracketRight": 221, "Backslash": 220, "Backquote": 192}
 
 func chord(v string) ([]uint16, error) {
@@ -96,7 +101,7 @@ func (s Step) valid(macro bool) error {
 		_, err := parseOBS(s.Value)
 		return err
 	case "media":
-		if media[s.Value] != 0 {
+		if isOutputVolume(s.Value) || playbackKeys[s.Value] != 0 {
 			return nil
 		}
 	case "hotkey":

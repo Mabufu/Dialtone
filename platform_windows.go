@@ -37,7 +37,7 @@ type input struct {
 func perform(s Step) error {
 	var events []input
 	add := func(v uint16, flags uint32) {
-		if v >= 0x21 && v <= 0x2e || v >= 0xad && v <= 0xb3 || v == 91 {
+		if v >= 0x21 && v <= 0x2e || v >= 0xb0 && v <= 0xb3 || v == 91 {
 			flags |= 1
 		}
 		events = append(events, input{Type: 1, VK: v, Flags: flags})
@@ -46,7 +46,15 @@ func perform(s Step) error {
 	case "web", "open":
 		return launch(s.Value)
 	case "media":
-		v := media[s.Value]
+		if isOutputVolume(s.Value) {
+			return withDefaultOutput(func(output *endpointVolume) error {
+				return changeVolume(output, s.Value)
+			})
+		}
+		v := playbackKeys[s.Value]
+		if v == 0 {
+			return errors.New("unknown media action")
+		}
 		add(v, 0)
 		add(v, 2)
 	case "hotkey":

@@ -1,5 +1,5 @@
 Dialtone for MiraBox Stream Dock
-Version 1.1.0 beta 2   |   Windows 10 / 11 x64
+Version 1.1.0 beta 3   |   Windows 10 / 11 x64
 
 OBS STUDIO BETA
 Before testing, quit Dialtone and back up %APPDATA%\Dialtone. Use a
@@ -28,6 +28,13 @@ Click the moon next to Settings for dark mode or the sun for light mode.
 Choose the black or white swatch beside brightness to change the dock
 preview. Your theme applies to all models. Each model remembers its own
 finish. Both settings save immediately and leave the LCD images unchanged.
+
+WINDOWS VOLUME IN GAMES
+Volume up, Volume down and Mute now use Windows Core Audio directly.
+Existing assignments work without editing. Each step adjusts the default
+output by two percentage points. Use Mute again to unmute. The Windows
+volume overlay may stay hidden. If only the game sounds unchanged, check
+that it uses the default Windows output. OBS audio controls are separate.
 
 ROTARY FEEDBACK
 Turning or pressing a dial briefly highlights it in the editor. The

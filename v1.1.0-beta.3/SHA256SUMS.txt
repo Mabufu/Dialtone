@@ -1,0 +1,2 @@
+31bcdbd00c6e9c01ec28e07fb1e7a0b817a4db0c05de7b6d607b1f6b38f2ac24  Dialtone-1.1.0-beta.3-Source.zip
+134ffb1286902b79d29a3044ad609ff6de831948c3c9c04f37a96520dad026ae  Dialtone-1.1.0-beta.3-Windows-x64.zip

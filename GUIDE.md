@@ -95,7 +95,7 @@ On 64-bit Windows with Go 1.24 or newer, run the following from the repository r
 
 ```powershell
 go test -buildvcs=false ./...
-go build -buildvcs=false -trimpath -ldflags="-s -w -H=windowsgui" -o Dialtone.exe .
+go build -buildvcs=false -trimpath -ldflags="-H=windowsgui" -o Dialtone.exe .
 ```
 
 For a Linux cross-build and automated checks, run
@@ -103,7 +103,7 @@ For a Linux cross-build and automated checks, run
 ```sh
 go test -buildvcs=false -race ./...
 GOOS=windows GOARCH=amd64 go vet -buildvcs=false ./...
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w -H=windowsgui" -o Dialtone.exe .
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-H=windowsgui" -o Dialtone.exe .
 ```
 
 The optional Linux browser test uses Python 3 and Playwright with Chromium installed. Set the CHROMIUM environment variable to use a system copy of Chromium.
@@ -120,7 +120,7 @@ python3 tests/devices.py
 python3 tests/obs.py
 ```
 
-The Linux harness simulates system actions and never accesses USB. The Windows icon resource is included for offline builds. Regenerate with `go run github.com/akavel/rsrc@v0.10.2 -ico dialtone.ico -arch amd64` if needed.
+The Linux harness simulates system actions and never accesses USB. The Windows icon, version details and manifest are included for offline builds. Before each release, update the version in `tools/resources.py` and run `python3 tools/resources.py`. Builds keep their symbol information, because stripping it can contribute to antivirus false positives.
 
 The Windows executable was cross-compiled on Linux. Automated tests cover simulated USB reports, input decoding, display packets, hot-plug selection, saved layouts, action validation, page switching and local request checks. Browser tests run in Chromium. The Linux test harness simulates the startup setting. Check sign-in, tray integration, file picking and keyboard input on your Windows PC.
 

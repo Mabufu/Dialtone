@@ -50,12 +50,12 @@ Use Go 1.24 or newer. From the repository root on Windows x64, run the following
 ```powershell
 go test -buildvcs=false ./...
 go vet -buildvcs=false ./...
-go build -buildvcs=false -trimpath -ldflags="-s -w -H=windowsgui" -o Dialtone.exe .
+go build -buildvcs=false -trimpath -ldflags="-H=windowsgui" -o Dialtone.exe .
 ```
 
 The build embeds `ui/`. Rebuild after editor changes. The [build guide](GUIDE.md#build-and-test) includes Linux cross-compilation, race checks and Playwright commands. The Linux harness simulates USB and Windows actions. Run [rotary feedback](tests/rotation.py) and [OBS integration](tests/obs.py) checks after changing input handling.
 
-1. Update the relevant version links in [README](README.md), [GUIDE](GUIDE.md), [START HERE](START%20HERE.txt) and [OBS SETUP](OBS%20SETUP.txt). Test and commit the source on `main`.
+1. Set the version in [tools/resources.py](tools/resources.py) and run it. Update the relevant version links in [README](README.md), [GUIDE](GUIDE.md), [START HERE](START%20HERE.txt) and [OBS SETUP](OBS%20SETUP.txt). Test and commit the source on `main`.
 2. Export the source ZIP from that commit with `git archive`. Build from the exported source. Package `Dialtone.exe` and the root `*.txt` files, including third-party notices, in the Windows ZIP.
 3. Add both ZIPs and `SHA256SUMS.txt` to a new version directory on the [downloads branch](https://github.com/Mabufu/Dialtone/tree/downloads/v1.1.0-beta.3). Download the public files and verify both hashes.
 4. Tag the tested source commit on `main`. Link the versioned files in the GitHub release notes. Keep experimental builds marked as prereleases and document outstanding hardware checks. The published Windows builds are unsigned.

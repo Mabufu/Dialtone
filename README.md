@@ -12,7 +12,8 @@
   <a href="https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0">Release notes</a> ·
   <a href="https://github.com/Mabufu/Dialtone/blob/v1.0.0/START%20HERE.txt">Quick start</a> ·
   <a href="MODELS.txt">Supported models</a> ·
-  <a href="GUIDE.md">Full guide</a>
+  <a href="GUIDE.md">Full guide</a> ·
+  <a href="HANDOFF.md">Developer handoff</a>
 </p>
 
 ![Dialtone in dark mode with a white MiraBox N3, six LCD keys, three dials and the action library](docs/dialtone-n3.png)

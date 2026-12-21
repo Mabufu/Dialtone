@@ -7,11 +7,13 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"testing"
 )
 
 // Optional Playwright fixture. Only compiled into the Linux test executable.
-// Each stdin line is a USB control byte in hexadecimal. No OS actions run.
+// Each stdin line is a USB control byte in hexadecimal, or "connect" and a
+// USB ID. No OS actions run.
 func TestRotaryEditor(t *testing.T) {
 	id := os.Getenv("DIALTONE_TEST_MODEL")
 	if id == "" {
@@ -26,8 +28,10 @@ func TestRotaryEditor(t *testing.T) {
 		t.Fatal(err)
 	}
 	a := root.editor(id)
-	a.status.Paused = true
-	root.connection(true, m.USB[0], "")
+	root.pause(true)
+	if os.Getenv("DIALTONE_TEST_OFFLINE") == "" {
+		root.connection(true, m.USB[0], "")
+	}
 	go root.obs.monitor(root.stop)
 	go root.worker()
 	defer close(root.stop)
@@ -43,6 +47,10 @@ func TestRotaryEditor(t *testing.T) {
 	fmt.Printf("http://%s/#test\n", host)
 	s := bufio.NewScanner(os.Stdin)
 	for s.Scan() {
+		if device, ok := strings.CutPrefix(s.Text(), "connect "); ok {
+			root.connection(true, device, "")
+			continue
+		}
 		v, err := strconv.ParseUint(s.Text(), 16, 8)
 		if err != nil {
 			t.Fatal(err)

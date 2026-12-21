@@ -98,6 +98,23 @@ const blank = () => ({
   id: crypto.randomUUID(),
   keys: Array.from({ length: dialStart() + 3 * model.Dials.length }, () => key()),
 });
+// Online means the connected dock matches this model. Other models also use
+// USB IDs starting with 6602.
+const olderN3 = (st) => model.ID === 'n3' && st.Online && st.Device.startsWith('6602:');
+// A starter layout made without a dock assumes the current display format.
+// Correct it when an older N3 appears, unless the user chose a format.
+function matchFormat(st) {
+  if (!ready || busy || !cfg.autoFormat || !olderN3(st)) return;
+  const draft = dirty;
+  cfg.autoFormat = false;
+  cfg.legacy = true;
+  cfg.rotation = 0;
+  if ($('#legacy')) $('#legacy').checked = true;
+  if ($('#rotation')) $('#rotation').value = cfg.rotation;
+  changed();
+  toast('Older N3 detected. Display format ' + (draft ? 'changed. Apply changes to update the dock.' : 'updated.'));
+  if (!draft) apply();
+}
 function defaults(st) {
   const first = blank(),
     second = blank();
@@ -138,12 +155,13 @@ function defaults(st) {
     Infinity,
     ...structuredClone(first.keys.slice(model.Screens.length)),
   );
-  const legacy = model.ID === 'n3' && st.Device.startsWith('6602:');
+  const legacy = olderN3(st);
   return {
     profiles: [{ name: 'Studio', pages: [first, second] }],
     brightness: 80,
     model: model.ID,
     legacy,
+    autoFormat: model.ID === 'n3' && !st.Online,
     rotation: legacy ? 0 : model.Rotation,
     active: first.id,
   };
@@ -540,7 +558,8 @@ function library() {
 }
 $('#find input').oninput = library;
 function assign(type) {
-  const [name, glyph, c, val] = actions[type];
+  let [name, glyph, c, val] = actions[type];
+  if (type === 'volume' && isDial(selected) && gesture(selected) === 0) val = 'Volume down';
   const k = key(
     ['mute', 'volume'].includes(type) ? 'media' : type,
     type === 'none' ? '' : type === 'media' ? val : name,
@@ -955,11 +974,11 @@ function profiles() {
       .join('') +
       '<div class="row"><input id="name" placeholder="New profile name" maxlength="32"><button id="new" class="primary">Create</button></div>',
   );
-  function valid(name) {
+  function valid(name, self) {
     if (
       !name ||
       name.length > 32 ||
-      cfg.profiles.some((p) => p.name.toLowerCase() === name.toLowerCase())
+      cfg.profiles.some((p) => p !== self && p.name.toLowerCase() === name.toLowerCase())
     ) {
       toast('Use a unique name of 1–32 characters.');
       return false;
@@ -973,7 +992,7 @@ function profiles() {
     };
     $('#rename' + i).onclick = () => {
       const n = prompt('Profile name', p.name)?.trim();
-      if (n && n !== p.name && valid(n)) {
+      if (n && n !== p.name && valid(n, p)) {
         p.name = n;
         changed();
         drawDeck();
@@ -1113,6 +1132,7 @@ function settings() {
   box.onchange = () => startupSetting(box.checked);
   if ($('#legacy'))
     $('#legacy').onchange = (e) => {
+      cfg.autoFormat = false;
       cfg.legacy = e.target.checked;
       cfg.rotation = cfg.legacy ? 0 : model.Rotation;
       $('#rotation').value = cfg.rotation;
@@ -1123,6 +1143,7 @@ function settings() {
     update(await api('status', { after: status.Event }));
   };
   $('#rotation').onchange = (e) => {
+    cfg.autoFormat = false;
     cfg.rotation = Number(e.target.value);
     changed();
   };
@@ -1169,6 +1190,7 @@ function update(st) {
     for (const index of batch.slice(-count)) showInput(index);
   }
   status = st;
+  matchFormat(st);
 }
 async function poll() {
   if (!ready) return;

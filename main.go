@@ -87,6 +87,20 @@ func (a *app) notice(msg string) {
 	a.status.Alert++
 	a.status.Message = msg
 }
+
+// Pausing covers every model. The editor may show a different layout from the
+// connected dock, which must stop as well.
+func (a *app) pause(paused bool) {
+	set := func(editor *app) {
+		editor.mu.Lock()
+		defer editor.mu.Unlock()
+		editor.status.Paused = paused
+	}
+	set(a)
+	for _, peer := range a.peers {
+		set(peer)
+	}
+}
 func (a *app) save(c *Config, rev int) error {
 	if err := c.validate(); err != nil {
 		return err
@@ -247,9 +261,7 @@ func (a *app) routes(host, token string) http.Handler {
 				err = target.run(req.Key, c)
 			}
 		case "/pause":
-			target.mu.Lock()
-			target.status.Paused = req.Paused
-			target.mu.Unlock()
+			a.pause(req.Paused)
 		case "/icon":
 			if err = (Step{Kind: "open", Value: req.Path}).valid(false); err == nil {
 				result = fileIcon(req.Path)

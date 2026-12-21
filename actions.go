@@ -43,6 +43,7 @@ type Profile struct {
 type Config struct {
 	Model      string    `json:"model,omitempty"`
 	Legacy     bool      `json:"legacy,omitempty"`
+	AutoFormat bool      `json:"autoFormat,omitempty"` // display format guessed without a dock
 	Profiles   []Profile `json:"profiles"`
 	Active     string    `json:"active"`
 	Brightness int       `json:"brightness"`
@@ -91,6 +92,19 @@ func chord(v string) ([]uint16, error) {
 		seen[k] = true
 	}
 	return keys, nil
+}
+
+// Start apps in their own folder, as Explorer does. Shortcuts keep the
+// "Start in" folder saved inside them.
+func workingFolder(path string) string {
+	if strings.HasSuffix(strings.ToLower(path), ".lnk") {
+		return ""
+	}
+	i := strings.LastIndexAny(path, `\/`)
+	if i < 0 {
+		return ""
+	}
+	return path[:i+1]
 }
 func (s Step) valid(macro bool) error {
 	if len(s.Value) > 4096 || strings.ContainsRune(s.Value, 0) {

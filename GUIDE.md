@@ -82,8 +82,8 @@ The controller uses Windows shell APIs for the primary executable icon or associ
 - Click **Edit icon** to choose artwork or upload PNG, JPEG or WebP. The editor crops to a square and generates JPEGs sized for each display. Clear the title for full-bleed art. Color applies to built-in icons.
 - Choose **Studio** to manage profiles. Use **+** under the dock to add a page. Assign **Go to page** to enter a page in any profile. Add a link back for folder-style navigation. Previous and Next wrap within a profile. The last page applied in the editor is the startup page.
 - Choose **Hotkey** to record a chord, or use the pencil to type one like `Ctrl+Shift+S`. Supported modifiers are Ctrl, Alt, Shift and Win. Key positions use US-style names. Windows and browser shortcuts can intercept recording. The complete list of names is in actions.go.
-- For apps, use Browse or paste an absolute path like `C:\Windows\System32\notepad.exe`. Use an app shortcut file for custom arguments. Websites require an HTTP or HTTPS URL. Text and hotkeys go to the foreground app. Windows can block input to elevated processes.
-- Multi-actions run in order, with up to 24 steps and optional delays of 0–10,000 ms each. Use a delay after launching an app to allow it to take focus. New actions queue while a macro runs. Pause only blocks new hardware inputs. Quit to stop a running sequence.
+- For apps, use Browse or paste an absolute path like `C:\Windows\System32\notepad.exe`. Use an app shortcut file for custom arguments. Browse keeps the shortcut itself. If an earlier build replaced it with the app path, choose the shortcut again. Apps start in their own folder, and shortcuts use their **Start in** folder. Websites require an HTTP or HTTPS URL. Text and hotkeys go to the foreground app. Windows can block input to elevated processes.
+- Multi-actions run in order, with up to 24 steps and optional delays of 0–10,000 ms each. Use a delay after launching an app to allow it to take focus. New actions queue while a macro runs. Pause only blocks new hardware inputs, on whichever dock is connected. Quit to stop a running sequence.
 - **Apply changes** validates and saves the entire layout. Closing the editor with pending edits discards them if you accept the browser warning. Hardware page changes will not replace an unsaved draft. The saved layout remains active until you apply.
 - To reset, quit and move the relevant layout file to a backup location. Restart to generate the starter layout. To uninstall, disable automatic startup, quit, remove the executable and optionally delete the local layout. Never load layouts from untrusted sources. Keys can launch programs.
 
@@ -115,6 +115,7 @@ python3 tests/models.py
 python3 tests/appearance.py
 go test -buildvcs=false -c -o rotary-check .
 python3 tests/rotation.py
+python3 tests/devices.py
 # The OBS integration test also requires the Python websockets package (tested with 16.0).
 python3 tests/obs.py
 ```

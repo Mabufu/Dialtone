@@ -16,8 +16,12 @@ func wide(s string) *uint16 { p, _ := syscall.UTF16PtrFromString(s); return p }
 func fatal(s string) {
 	user.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(wide(s))), uintptr(unsafe.Pointer(wide("Dialtone"))), 0x10)
 }
-func launch(s string) error {
-	ret, _, _ := shell.NewProc("ShellExecuteW").Call(0, uintptr(unsafe.Pointer(wide("open"))), uintptr(unsafe.Pointer(wide(s))), 0, 0, 1)
+func launch(s, folder string) error {
+	var dir *uint16
+	if folder != "" {
+		dir = wide(folder)
+	}
+	ret, _, _ := shell.NewProc("ShellExecuteW").Call(0, uintptr(unsafe.Pointer(wide("open"))), uintptr(unsafe.Pointer(wide(s))), 0, uintptr(unsafe.Pointer(dir)), 1)
 	if ret <= 32 {
 		return fmt.Errorf("Windows could not open this target (code %d). Check its location.", ret)
 	}
@@ -43,8 +47,10 @@ func perform(s Step) error {
 		events = append(events, input{Type: 1, VK: v, Flags: flags})
 	}
 	switch s.Kind {
-	case "web", "open":
-		return launch(s.Value)
+	case "web":
+		return launch(s.Value, "")
+	case "open":
+		return launch(s.Value, workingFolder(s.Value))
 	case "media":
 		if isOutputVolume(s.Value) {
 			return withDefaultOutput(func(output *endpointVolume) error {
@@ -103,11 +109,15 @@ type fileDialog struct {
 	Reserved2, FlagsEx             uint32
 }
 
+// Explorer-style, existing files and folders only, keep the current directory.
+// Return a chosen shortcut itself, so its arguments are preserved.
+const browseFlags = 0x00080000 | 0x1000 | 0x800 | 0x8 | 0x00100000
+
 func browse() (string, error) {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
 	buf := make([]uint16, 32768)
-	f := fileDialog{File: &buf[0], MaxFile: uint32(len(buf)), Flags: 0x00080000 | 0x1000 | 0x8 | 0x800, Caption: wide("Choose an app or file")}
+	f := fileDialog{File: &buf[0], MaxFile: uint32(len(buf)), Flags: browseFlags, Caption: wide("Choose an app or file")}
 	f.Size = uint32(unsafe.Sizeof(f))
 	dlg := systemDLL("comdlg32.dll")
 	ok, _, _ := dlg.NewProc("GetOpenFileNameW").Call(uintptr(unsafe.Pointer(&f)))
@@ -166,7 +176,7 @@ func tray(url string, begin func()) error {
 		return nil
 	}
 	open := func() {
-		if err := launch(url); err != nil {
+		if err := launch(url, ""); err != nil {
 			fatal(err.Error())
 		}
 	}

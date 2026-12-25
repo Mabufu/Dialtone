@@ -4,17 +4,17 @@
 
 Dialtone is an independent Windows controller for MiraBox Stream Dock devices. It runs locally without a cloud account, a system service or a firmware update.
 
-## Dialtone 1.0.0 for Windows
+## Dialtone 1.1.0 for Windows
 
-[Download the Windows x64 ZIP](https://github.com/Mabufu/Dialtone/raw/downloads/v1.0.0/Dialtone-1.0.0-Windows-x64.zip) · [Release notes](https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0) · [SHA-256 checksums](https://github.com/Mabufu/Dialtone/raw/downloads/v1.0.0/SHA256SUMS.txt)
+[Download the Windows x64 ZIP](https://github.com/Mabufu/Dialtone/raw/downloads/v1.1.0/Dialtone-1.1.0-Windows-x64.zip) · [Release notes](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0) · [SHA-256 checksums](https://github.com/Mabufu/Dialtone/raw/downloads/v1.1.0/SHA256SUMS.txt)
 
-If you already use the build with dark mode and white dock previews, you have the same executable. Your layouts and preferences carry over. For a first installation or an upgrade from an earlier build, follow the [quick start](START%20HERE.txt).
+Follow the [quick start](START%20HERE.txt) to install or upgrade. Existing layouts and preferences carry over. The Windows executable is identical to OBS Beta 3.
 
-## OBS Studio beta
+**Upgrading from v1.0.0?** Quit Dialtone and back up `%APPDATA%\Dialtone` before adding OBS controls. To return to v1.0.0, restore that backup with Dialtone closed. The older version cannot read OBS assignments.
 
-[Windows beta and source](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.3) · [Full setup instructions](OBS%20SETUP.txt)
+## OBS Studio
 
-**Back up `%APPDATA%\Dialtone` before testing.** Quit Dialtone first. The beta reads your existing layouts. To return to v1.0.0 after adding OBS controls, restore the backup with Dialtone closed.
+[Full setup instructions](OBS%20SETUP.txt)
 
 1. On the same PC, open OBS Studio 28 or newer and go to **Tools → WebSocket Server Settings**. Enable the server, keep authentication enabled and click **Apply**.
 2. Select **Show Connect Info**. Enter the port (usually 4455) and WebSocket password under **Actions → OBS Studio** in Dialtone. Click **Connect**.
@@ -60,7 +60,7 @@ Open Settings and enable **Start Dialtone when I sign in to Windows**. The setti
 
 ## Windows volume in games
 
-In Beta 3, **Volume up**, **Volume down** and **Mute** under **Audio & media** control the default Windows playback device through Core Audio. Existing buttons, dials and multi-actions use this automatically. Each turn changes the volume by two percentage points. Mute stays on until you toggle it. OBS audio actions still control the selected OBS input.
+**Volume up**, **Volume down** and **Mute** under **Audio & media** control the default Windows playback device through Core Audio. Existing buttons, dials and multi-actions use this automatically. Each turn changes the volume by two percentage points. Mute stays on until you toggle it. OBS audio actions still control the selected OBS input.
 
 To test, play audio at a comfortable level, focus the game and turn the dial down several clicks. The Windows volume overlay may stay hidden. If the Windows slider changes but the game sounds the same, check the game's output in **Settings → System → Sound** and the app volume mixer. Games using a separate output or exclusive audio may respond differently.
 

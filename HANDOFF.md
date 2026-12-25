@@ -4,14 +4,14 @@ Dialtone is a Windows 10/11 x64 tray app for one wired MiraBox Stream Dock. The 
 
 | Baseline | What to know |
 | --- | --- |
-| [Stable v1.0.0](https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0) | Default download. Cannot read layouts containing OBS actions. |
-| [Prerelease v1.1.0-beta.3](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.3) · [source at e196b57](https://github.com/Mabufu/Dialtone/commit/e196b57fd6a884f4ed6b945d1fcb0e99da3bee3f) | Includes 27 OBS commands, stationary dial markers and direct Windows volume control. |
+| [Stable v1.1.0](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0) | Default download. Same executable as [OBS Beta 3](https://github.com/Mabufu/Dialtone/releases/tag/v1.1.0-beta.3), with 27 OBS commands, stationary dial markers and direct Windows volume control. |
+| [Previous stable v1.0.0](https://github.com/Mabufu/Dialtone/releases/tag/v1.0.0) | Cannot read layouts containing OBS actions. Restore a compatible backup before downgrading. |
 
 ## Next check — Windows volume in Final Fantasy XI
 
-A user reported that volume worked after Alt+Tab but stopped while the game had focus. Earlier builds sent simulated media keys. Beta 3 uses Core Audio to adjust the default playback device directly. **The in-game result remains unconfirmed.**
+A user reported that volume worked after Alt+Tab but stopped while the game had focus. Earlier builds sent simulated media keys. Version 1.1.0 uses Core Audio to adjust the default playback device directly. **The in-game result remains unconfirmed.**
 
-1. Quit Dialtone from the tray and back up `%APPDATA%\Dialtone`. Exit the vendor controller. Run Beta 3 as a normal user with the N3 connected.
+1. Quit Dialtone from the tray and back up `%APPDATA%\Dialtone`. Exit the vendor controller. Run v1.1.0 as a normal user with the N3 connected.
 2. Check the dial's **Audio & media** assignments for **Volume down**, **Volume up** and **Mute**. Existing mappings should work unchanged. Start at a comfortable volume on the Windows default output.
 3. Establish a desktop baseline. With the game focused, turn down five clicks, turn up five and press twice. Expect about ten percentage points down and back, then mute and unmute. Turning while muted should preserve mute. The Windows overlay may stay hidden.
 4. Repeat with the editor closed and after switching the default output to a headset. Record the Windows version, dock revision, game display mode, output device and observed levels.
@@ -41,7 +41,7 @@ All versions share `%APPDATA%\Dialtone`, even when extracted to separate folders
 
 The editor uses a random loopback port, per-run token and host and origin checks. OBS connects locally, normally on port 4455. Optional saved credentials use Windows DPAPI in `obs.dat`. Keep editor URLs, user layouts and credentials out of public issues and release archives.
 
-**Rollback to v1.0.0** — Quit the beta and restore the full pre-beta backup before launching stable if you saved OBS actions. Check the sign-in entry if you moved the executable.
+**Rollback to v1.0.0** — Quit Dialtone and restore a backup made before adding OBS actions. Check the sign-in entry if you moved the executable.
 
 ## Build, test and publish
 
@@ -57,5 +57,5 @@ The build embeds `ui/`. Rebuild after editor changes. The [build guide](GUIDE.md
 
 1. Set the version in [tools/resources.py](tools/resources.py) and run it. Update the relevant version links in [README](README.md), [GUIDE](GUIDE.md), [START HERE](START%20HERE.txt) and [OBS SETUP](OBS%20SETUP.txt). Test and commit the source on `main`.
 2. Export the source ZIP from that commit with `git archive`. Build from the exported source. Package `Dialtone.exe` and the root `*.txt` files, including third-party notices, in the Windows ZIP.
-3. Add both ZIPs and `SHA256SUMS.txt` to a new version directory on the [downloads branch](https://github.com/Mabufu/Dialtone/tree/downloads/v1.1.0-beta.3). Download the public files and verify both hashes.
+3. Add both ZIPs and `SHA256SUMS.txt` to a new version directory on the [downloads branch](https://github.com/Mabufu/Dialtone/tree/downloads/v1.1.0). Download the public files and verify both hashes.
 4. Tag the tested source commit on `main`. Link the versioned files in the GitHub release notes. Keep experimental builds marked as prereleases and document outstanding hardware checks. The published Windows builds are unsigned.

@@ -1,10 +1,9 @@
-Dialtone 1.1.0 beta 3  |  OBS Studio on the same Windows PC
+Dialtone 1.1.0  |  OBS Studio on the same Windows PC
 
-BEFORE TESTING
-Quit Dialtone from the system tray. Back up the entire %APPDATA%\Dialtone
-folder before saving OBS actions. To return to v1.0.0, quit the beta and
-restore your backup before opening the stable app. The stable app cannot
-read OBS assignments. Use a separate folder for the beta executable.
+BEFORE YOU START
+Quit Dialtone from the system tray and back up %APPDATA%\Dialtone
+before adding OBS actions. If you return to v1.0.0, restore that backup
+with Dialtone closed. Version 1.0.0 cannot read OBS assignments.
 
 CONNECT
 1. Open OBS Studio 28 or newer. Choose Tools > WebSocket Server Settings.

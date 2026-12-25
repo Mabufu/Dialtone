@@ -5,8 +5,8 @@ Update VERSION for each release, then run: python3 tools/resources.py
 from pathlib import Path
 import struct
 
-VERSION = (1, 1, 0, 4)
-VERSION_TEXT = "1.1.0-beta.4"
+VERSION = (1, 1, 1, 0)
+VERSION_TEXT = "1.1.1"
 STRINGS = {
     "CompanyName": "Mabufu",
     "FileDescription": "Dialtone controller for MiraBox Stream Dock",
